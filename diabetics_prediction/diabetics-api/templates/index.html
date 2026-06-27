@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Diabetes Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Diabetes Prediction System</h1>
+
+<form action="/predict" method="POST">
+
+<input type="number" name="ID" placeholder="ID" required>
+
+<input type="number" name="No_Pation" placeholder="Patient Number" required>
+
+<input type="number" name="AGE" placeholder="Age" required>
+
+<input type="number" step="0.01" name="Urea" placeholder="Urea" required>
+
+<input type="number" step="0.01" name="Cr" placeholder="Creatinine (Cr)" required>
+
+<input type="number" step="0.01" name="HbA1c" placeholder="HbA1c" required>
+
+<input type="number" step="0.01" name="Chol" placeholder="Cholesterol" required>
+
+<input type="number" step="0.01" name="TG" placeholder="Triglycerides (TG)" required>
+
+<input type="number" step="0.01" name="HDL" placeholder="HDL" required>
+
+<input type="number" step="0.01" name="LDL" placeholder="LDL" required>
+
+<input type="number" step="0.01" name="VLDL" placeholder="VLDL" required>
+
+<input type="number" step="0.01" name="BMI" placeholder="BMI" required>
+
+<button type="submit">Predict</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result">
+
+<h2>Prediction : {{ prediction }}</h2>
+
+{% if confidence %}
+
+<h3>Confidence : {{ confidence }}%</h3>
+
+{% endif %}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
